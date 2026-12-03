@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Arturo Moreno, projects.html, 12/02/2026 -->
+<html lang="en">
+<head>
+    <title>My Projects | Arturo Moreno</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="apply07.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="images/favicon-32.jpg">
+
+</head>
+
+<body>
+
+    <div id="container">
+
+        <!-- Navigation area: sticky glass bar with theme toggle -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">My Projects</a></li>
+                <li><a href="goals.html">My Goals</a></li>
+                <li><a href="school.html">School &amp; Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode">&#127769; Dark</button>
+        </nav>
+
+        <!-- Main content area -->
+        <main>
+
+            <div class="page-header">
+                <p class="eyebrow">Portfolio</p>
+                <h1>My Projects</h1>
+                <p class="page-intro">
+                    Tools I am building for my business, school, and everyday life.
+                    Click a project to see how it works.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- POS project -->
+                <a class="project-card" href="pos.html">
+                    <div class="card-image">
+                        <img src="images/pos.png" alt="Point of sale and inventory system">
+                    </div>
+                    <div class="card-body">
+                        <span class="status-tag">Completed</span>
+                        <h3>Point of Sale &amp; Inventory System</h3>
+                        <p class="card-tag">HTML, CSS and JavaScript</p>
+                        <p>
+                            This project is designed for my clothing
+                            business, Estilo Juvenil. It helps manage
+                            sales, inventory, customer payments,
+                            installments, and cash register operations.
+                        </p>
+                        <span class="learn-more">View details &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Finance project -->
+                <a class="project-card" href="finance.html">
+                    <div class="card-image">
+                        <img src="images/finance.png" alt="Business finance management project">
+                    </div>
+                    <div class="card-body">
+                        <span class="status-tag">In Progress</span>
+                        <h3>Business Finance Manager</h3>
+                        <p class="card-tag">Programming</p>
+                        <p>
+                            This is a future project to track income,
+                            expenses, profits, and business costs.
+                            It will help me understand my finances
+                            and make better business decisions.
+                        </p>
+                        <span class="learn-more">Try the demo &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Daily organizer -->
+                <a class="project-card" href="organizer.html">
+                    <div class="card-image">
+                        <img src="images/organizer.png" alt="Daily organizer and productivity project">
+                    </div>
+                    <div class="card-body">
+                        <span class="status-tag">Planning</span>
+                        <h3>Daily Organizer</h3>
+                        <p class="card-tag">Web Development</p>
+                        <p>
+                            I want to create a tool to organize daily
+                            tasks, reminders, school assignments,
+                            and business activities in one place.
+                        </p>
+                        <span class="learn-more">Try the demo &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Future ideas -->
+                <a class="project-card" href="productivity.html">
+                    <div class="card-image">
+                        <img src="images/productivity.png" alt="Business productivity and technology ideas">
+                    </div>
+                    <div class="card-body">
+                        <span class="status-tag">Ideas</span>
+                        <h3>Business Productivity Tools</h3>
+                        <p class="card-tag">Web Development</p>
+                        <p>
+                            I am interested in developing tools that
+                            make business management easier, improve
+                            organization, and save time.
+                        </p>
+                        <span class="learn-more">Try the demo &rarr;</span>
+                    </div>
+                </a>
+
+            </div>
+
+        </main>
+
+        <!-- Footer area -->
+        <footer>
+            <p>Designed by: Arturo Moreno</p>
+            <p>Dallas College | Web Design Portfolio</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Dark mode toggle: switch the website between light and dark mode.
+        // The choice is saved in localStorage, so it stays the next time you visit.
+        var themeButton = document.getElementById("theme-toggle");
+
+        // Use the saved theme, or the system preference if there is no saved theme.
+        var savedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeButton.textContent = "\u2600\uFE0F Light";
+        }
+
+        themeButton.addEventListener("click", function () {
+            if (document.documentElement.getAttribute("data-theme") === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                themeButton.textContent = "\uD83C\uDF19 Dark";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                themeButton.textContent = "\u2600\uFE0F Light";
+            }
+        });
+    </script>
+
+</body>
+</html>

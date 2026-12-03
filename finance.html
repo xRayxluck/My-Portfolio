@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Arturo Moreno, finance.html, 12/02/2026 -->
+<html lang="en">
+<head>
+    <title>Business Finance Manager | Arturo Moreno</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="apply07.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="images/favicon-32.jpg">
+
+</head>
+
+<body>
+
+    <div id="container">
+
+        <!-- Navigation area: sticky glass bar with theme toggle -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">My Projects</a></li>
+                <li><a href="goals.html">My Goals</a></li>
+                <li><a href="school.html">School &amp; Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode">&#127769; Dark</button>
+        </nav>
+
+        <!-- Main content area -->
+        <main>
+
+            <a class="back-link" href="projects.html">&larr; All Projects</a>
+
+            <!-- Project detail hero -->
+            <div class="detail-hero">
+                <div class="detail-image">
+                    <img src="images/finance.png" alt="Business finance management project">
+                </div>
+                <div class="detail-intro">
+                    <span class="status-tag">In Progress &middot; Demo</span>
+                    <h1>Business Finance Manager</h1>
+                    <p class="card-tag">Programming</p>
+                    <p>
+                        A future project to track income, expenses,
+                        profits, and business costs. It will help me
+                        understand my finances and make better
+                        business decisions. Try the demo below: it
+                        uses sample everyday expenses in US dollars.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Demo: November</h2>
+            <p class="section-subtitle">Sample data. Add an expense and watch the totals change.</p>
+
+            <!-- Demo dashboard -->
+            <div class="demo-panel">
+
+                <div class="finance-summary">
+                    <div class="stat-card">
+                        <p class="stat-label">Income</p>
+                        <p class="stat-value" id="income-total">$3,200</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Expenses</p>
+                        <p class="stat-value" id="expenses-total">$1,735</p>
+                    </div>
+                    <div class="stat-card stat-profit">
+                        <p class="stat-label">Left Over</p>
+                        <p class="stat-value" id="profit-total">$1,465</p>
+                    </div>
+                </div>
+
+                <h3>Income vs. Expenses</h3>
+
+                <div class="bars">
+                    <div class="bar-group">
+                        <div class="bar-row">
+                            <div class="bar bar-income" style="height: 70%"></div>
+                            <div class="bar bar-expense" style="height: 38%"></div>
+                        </div>
+                        <p>Aug</p>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-row">
+                            <div class="bar bar-income" style="height: 82%"></div>
+                            <div class="bar bar-expense" style="height: 45%"></div>
+                        </div>
+                        <p>Sep</p>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-row">
+                            <div class="bar bar-income" style="height: 95%"></div>
+                            <div class="bar bar-expense" style="height: 52%"></div>
+                        </div>
+                        <p>Oct</p>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-row">
+                            <div class="bar bar-income" style="height: 100%"></div>
+                            <div class="bar bar-expense" style="height: 54%"></div>
+                        </div>
+                        <p>Nov</p>
+                    </div>
+                </div>
+
+                <p class="legend"><span class="legend-income"></span> Income &nbsp;&nbsp; <span class="legend-expense"></span> Expenses</p>
+
+                <h3>Expenses</h3>
+
+                <ul class="demo-list" id="expenses-list">
+                    <li>Rent &mdash; $1,200</li>
+                    <li>Groceries &mdash; $350</li>
+                    <li>Car gas &mdash; $120</li>
+                    <li>Phone bill &mdash; $65</li>
+                </ul>
+
+                <form id="expense-form">
+                    <label for="expense-name">Expense:</label>
+                    <input type="text" id="expense-name" name="expense-name" placeholder="Example: Coffee" required>
+
+                    <label for="expense-amount">Amount (USD):</label>
+                    <input type="number" id="expense-amount" name="expense-amount" placeholder="Example: 50" min="1" required>
+
+                    <button type="submit">Add Expense</button>
+                </form>
+
+            </div>
+
+        </main>
+
+        <!-- Footer area -->
+        <footer>
+            <p>Designed by: Arturo Moreno</p>
+            <p>Dallas College | Web Design Portfolio</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Dark mode toggle: switch the website between light and dark mode.
+        // The choice is saved in localStorage, so it stays the next time you visit.
+        var themeButton = document.getElementById("theme-toggle");
+
+        // Use the saved theme, or the system preference if there is no saved theme.
+        var savedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeButton.textContent = "\u2600\uFE0F Light";
+        }
+
+        themeButton.addEventListener("click", function () {
+            if (document.documentElement.getAttribute("data-theme") === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                themeButton.textContent = "\uD83C\uDF19 Dark";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                themeButton.textContent = "\u2600\uFE0F Light";
+            }
+        });
+    </script>
+
+    <script>
+        // Finance demo: add an expense and update the totals.
+        // These numbers are sample data, only for the demo.
+        var totalIncome = 3200;
+        var totalExpenses = 1735;
+
+        var expensesTotal = document.getElementById("expenses-total");
+        var profitTotal = document.getElementById("profit-total");
+        var expensesList = document.getElementById("expenses-list");
+        var expenseForm = document.getElementById("expense-form");
+
+        expenseForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var description = document.getElementById("expense-name").value;
+            var amount = Number(document.getElementById("expense-amount").value);
+
+            if (!description || amount <= 0) {
+                return;
+            }
+
+            totalExpenses += amount;
+            expensesTotal.textContent = "$" + totalExpenses.toLocaleString("en-US");
+            profitTotal.textContent = "$" + (totalIncome - totalExpenses).toLocaleString("en-US");
+
+            var item = document.createElement("li");
+            item.textContent = description + " - $" + amount.toLocaleString("en-US");
+            expensesList.appendChild(item);
+
+            expenseForm.reset();
+        });
+    </script>
+
+</body>
+</html>

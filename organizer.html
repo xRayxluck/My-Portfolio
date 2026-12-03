@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Arturo Moreno, organizer.html, 12/02/2026 -->
+<html lang="en">
+<head>
+    <title>Daily Organizer | Arturo Moreno</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="apply07.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="images/favicon-32.jpg">
+
+</head>
+
+<body>
+
+    <div id="container">
+
+        <!-- Navigation area: sticky glass bar with theme toggle -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">My Projects</a></li>
+                <li><a href="goals.html">My Goals</a></li>
+                <li><a href="school.html">School &amp; Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode">&#127769; Dark</button>
+        </nav>
+
+        <!-- Main content area -->
+        <main>
+
+            <a class="back-link" href="projects.html">&larr; All Projects</a>
+
+            <!-- Project detail hero -->
+            <div class="detail-hero">
+                <div class="detail-image">
+                    <img src="images/organizer.png" alt="Daily organizer and productivity project">
+                </div>
+                <div class="detail-intro">
+                    <span class="status-tag">Planning &middot; Demo</span>
+                    <h1>Daily Organizer</h1>
+                    <p class="card-tag">Web Development</p>
+                    <p>
+                        I want to create a tool to organize daily
+                        tasks, reminders, school assignments,
+                        and business activities in one place.
+                        Try the demo below: add a task, check it
+                        off when it is done, or delete it.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Demo: Today&rsquo;s Tasks</h2>
+            <p class="section-subtitle" id="task-counter">0 of 4 tasks done.</p>
+
+            <!-- Demo task list -->
+            <div class="demo-panel">
+
+                <form id="task-form">
+                    <label for="task-name">New task:</label>
+                    <input type="text" id="task-name" name="task-name" placeholder="Example: Reply to customer messages" required>
+                    <button type="submit">Add Task</button>
+                </form>
+
+                <ul class="task-list" id="task-list">
+                    <li class="task-item">
+                        <label><input type="checkbox" class="task-check"> Finish Chapter 12</label>
+                        <button type="button" class="task-delete" aria-label="Delete task">&times;</button>
+                    </li>
+                    <li class="task-item">
+                        <label><input type="checkbox" class="task-check"> Process customer orders</label>
+                        <button type="button" class="task-delete" aria-label="Delete task">&times;</button>
+                    </li>
+                    <li class="task-item">
+                        <label><input type="checkbox" class="task-check"> Count the register</label>
+                        <button type="button" class="task-delete" aria-label="Delete task">&times;</button>
+                    </li>
+                    <li class="task-item">
+                        <label><input type="checkbox" class="task-check"> Reply to customer messages</label>
+                        <button type="button" class="task-delete" aria-label="Delete task">&times;</button>
+                    </li>
+                </ul>
+
+            </div>
+
+        </main>
+
+        <!-- Footer area -->
+        <footer>
+            <p>Designed by: Arturo Moreno</p>
+            <p>Dallas College | Web Design Portfolio</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Dark mode toggle: switch the website between light and dark mode.
+        // The choice is saved in localStorage, so it stays the next time you visit.
+        var themeButton = document.getElementById("theme-toggle");
+
+        // Use the saved theme, or the system preference if there is no saved theme.
+        var savedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeButton.textContent = "\u2600\uFE0F Light";
+        }
+
+        themeButton.addEventListener("click", function () {
+            if (document.documentElement.getAttribute("data-theme") === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                themeButton.textContent = "\uD83C\uDF19 Dark";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                themeButton.textContent = "\u2600\uFE0F Light";
+            }
+        });
+    </script>
+
+    <script>
+        // Organizer demo: add tasks, check them off, and delete them.
+        var taskForm = document.getElementById("task-form");
+        var taskList = document.getElementById("task-list");
+        var taskCounter = document.getElementById("task-counter");
+
+        // Update the "X of Y tasks done" line.
+        function updateCounter() {
+            var tasks = taskList.querySelectorAll(".task-item");
+            var done = taskList.querySelectorAll(".task-check:checked");
+            taskCounter.textContent = done.length + " of " + tasks.length + " tasks done.";
+        }
+
+        // Mark a task as done or not done.
+        taskList.addEventListener("change", function (event) {
+            if (event.target.classList.contains("task-check")) {
+                event.target.closest(".task-item").classList.toggle("done", event.target.checked);
+                updateCounter();
+            }
+        });
+
+        // Delete a task when its X button is clicked.
+        taskList.addEventListener("click", function (event) {
+            if (event.target.classList.contains("task-delete")) {
+                event.target.closest(".task-item").remove();
+                updateCounter();
+            }
+        });
+
+        // Add a new task from the form.
+        taskForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var taskName = document.getElementById("task-name").value;
+            if (!taskName) {
+                return;
+            }
+
+            var item = document.createElement("li");
+            item.className = "task-item";
+            item.innerHTML = '<label><input type="checkbox" class="task-check"> ' + taskName + '</label>' +
+                '<button type="button" class="task-delete" aria-label="Delete task">&times;</button>';
+            taskList.appendChild(item);
+
+            taskForm.reset();
+            updateCounter();
+        });
+
+        updateCounter();
+    </script>
+
+</body>
+</html>
