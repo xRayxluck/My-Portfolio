@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- Arturo Moreno, pos.html, 12/02/2026 -->
+<html lang="en">
+<head>
+    <title>Point of Sale &amp; Inventory System | Arturo Moreno</title>
+    <meta name="description" content="Point of sale and inventory system built by Arturo Moreno for his clothing business, Estilo Juvenil, with sales, inventory, and daily cash tracking.">
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="apply07.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="images/favicon-32.jpg">
+
+</head>
+
+<body>
+
+    <div id="container">
+
+        <!-- Navigation area: sticky glass bar with theme toggle -->
+        <nav>
+            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">My Projects</a></li>
+                <li><a href="goals.html">My Goals</a></li>
+                <li><a href="school.html">School &amp; Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode">&#127769; Dark</button>
+        </nav>
+
+        <!-- Main content area -->
+        <main>
+
+            <a class="back-link" href="projects.html">&larr; All Projects</a>
+
+            <!-- Project detail hero -->
+            <div class="detail-hero">
+                <div class="detail-image">
+                    <img src="images/pos.png" alt="Point of sale and inventory system at the store counter">
+                </div>
+                <div class="detail-intro">
+                    <span class="status-tag">Completed</span>
+                    <h1>Point of Sale &amp; Inventory System</h1>
+                    <p class="card-tag">HTML, CSS and JavaScript</p>
+                    <p>
+                        This project is designed for my clothing
+                        business, Estilo Juvenil. It helps manage
+                        sales, inventory, customer payments,
+                        installments, and cash register operations.
+                        I use it every day at my store in Mexico.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="section-title">What it does</h2>
+            <p class="section-subtitle">Every part of the store, in one place.</p>
+
+            <div class="feature-grid">
+
+                <section class="feature-card">
+                    <h3>Sales &amp; Checkout</h3>
+                    <p>
+                        Charge items fast, split a payment between
+                        cash and card, and see the change in real
+                        time. It is made to be quick at the counter.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Inventory</h3>
+                    <p>
+                        Products with photos, sizes, colors, brands,
+                        and categories. I can search by name or SKU,
+                        filter by brand and size, and mark products
+                        on sale with a sale price.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Cash Register</h3>
+                    <p>
+                        Open and close the register, count the cash,
+                        and compare what should be there with what
+                        was counted. I can also record expenses that
+                        are outside the register, with their own date.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Layaways</h3>
+                    <p>
+                        Customers can reserve products with a deposit
+                        and pay in installments. Each layaway has a
+                        one-month deadline. I can see the balance
+                        left on every layaway at a glance.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Orders</h3>
+                    <p>
+                        Customer orders are grouped by employee
+                        (mine and Fabi&aacute;n&rsquo;s). Each order shows
+                        how much was paid and how much is left.
+                        When an order is delivered, it can be
+                        recorded as a sale.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Reports</h3>
+                    <p>
+                        See sales and activity for the day, week,
+                        or month, so I always know how the store
+                        is doing.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Roles &amp; Permissions</h3>
+                    <p>
+                        I am the admin: only I can change sensitive
+                        settings. Fabi&aacute;n is Administrator 2: he
+                        can sell and manage products, with limited
+                        access to sensitive information.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Why I built it</h3>
+                    <p>
+                        I used to track everything in a spreadsheet.
+                        This app replaced it with a tool made for my
+                        store: fast at the counter, clear about money,
+                        and simple enough for my team to use every day.
+                    </p>
+                </section>
+
+            </div>
+
+            <h2 class="section-title">Mini Demo: Checkout</h2>
+            <p class="section-subtitle">Click a product to add it to the cart. Prices in US dollars.</p>
+
+            <!-- Mini POS demo -->
+            <div class="demo-panel">
+
+                <div class="pos-products">
+                    <button type="button" class="pos-product" data-name="Gym T-Shirt" data-price="25">Gym T-Shirt &mdash; $25</button>
+                    <button type="button" class="pos-product" data-name="Hoodie" data-price="45">Hoodie &mdash; $45</button>
+                    <button type="button" class="pos-product" data-name="Leggings" data-price="30">Leggings &mdash; $30</button>
+                    <button type="button" class="pos-product" data-name="Water Bottle" data-price="12">Water Bottle &mdash; $12</button>
+                </div>
+
+                <h3>Cart</h3>
+
+                <ul class="demo-list" id="cart-list">
+                    <li class="cart-empty">Your cart is empty. Click a product to add it.</li>
+                </ul>
+
+                <p class="cart-total">Total: <strong id="cart-total">$0</strong></p>
+
+                <button type="button" class="btn-primary" id="charge-button">Charge</button>
+                <p class="demo-message" id="charge-message"></p>
+
+            </div>
+
+        </main>
+
+        <!-- Footer area -->
+        <footer>
+            <p>Designed by: Arturo Moreno</p>
+            <p>Dallas College | Web Design Portfolio</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Dark mode toggle: switch the website between light and dark mode.
+        // The choice is saved in localStorage, so it stays the next time you visit.
+        var themeButton = document.getElementById("theme-toggle");
+
+        // Use the saved theme, or the system preference if there is no saved theme.
+        var savedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeButton.textContent = "\u2600\uFE0F Light";
+        }
+
+        themeButton.addEventListener("click", function () {
+            if (document.documentElement.getAttribute("data-theme") === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                themeButton.textContent = "\uD83C\uDF19 Dark";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                themeButton.textContent = "\u2600\uFE0F Light";
+            }
+        });
+        // Hamburger menu: show or hide the navigation links on mobile.
+        var menuButton = document.getElementById("menu-toggle");
+        var navBar = document.querySelector("nav");
+
+        menuButton.addEventListener("click", function () {
+            var open = navBar.classList.toggle("menu-open");
+            menuButton.setAttribute("aria-expanded", open);
+            menuButton.textContent = open ? "\u2715" : "\u2630";
+            menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+
+        // Close the menu when a link is tapped.
+        document.getElementById("nav-links").addEventListener("click", function (event) {
+            if (event.target.tagName === "A") {
+                navBar.classList.remove("menu-open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.textContent = "\u2630";
+                menuButton.setAttribute("aria-label", "Open menu");
+            }
+        });
+    </script>
+
+    <script>
+        // POS mini demo: click a product to add it to the cart, then charge.
+        var cart = [];
+        var cartList = document.getElementById("cart-list");
+        var cartTotal = document.getElementById("cart-total");
+        var chargeButton = document.getElementById("charge-button");
+        var chargeMessage = document.getElementById("charge-message");
+
+        // Show the items in the cart and the total.
+        function showCart() {
+            cartList.innerHTML = "";
+
+            if (cart.length === 0) {
+                var empty = document.createElement("li");
+                empty.className = "cart-empty";
+                empty.textContent = "Your cart is empty. Click a product to add it.";
+                cartList.appendChild(empty);
+                cartTotal.textContent = "$0";
+                return;
+            }
+
+            var total = 0;
+            cart.forEach(function (item) {
+                total += item.price;
+                var row = document.createElement("li");
+                row.textContent = item.name + " - $" + item.price;
+                cartList.appendChild(row);
+            });
+            cartTotal.textContent = "$" + total;
+        }
+
+        // Add a product to the cart when its button is clicked.
+        document.querySelectorAll(".pos-product").forEach(function (button) {
+            button.addEventListener("click", function () {
+                cart.push({
+                    name: button.getAttribute("data-name"),
+                    price: Number(button.getAttribute("data-price"))
+                });
+                chargeMessage.textContent = "";
+                showCart();
+            });
+        });
+
+        // Charge the cart and clear it.
+        chargeButton.addEventListener("click", function () {
+            if (cart.length === 0) {
+                chargeMessage.textContent = "The cart is empty. Add a product first.";
+                return;
+            }
+            chargeMessage.textContent = "Payment successful. Thank you!";
+            cart = [];
+            showCart();
+        });
+
+        showCart();
+    </script>
+
+</body>
+</html>

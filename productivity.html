@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- Arturo Moreno, productivity.html, 12/02/2026 -->
+<html lang="en">
+<head>
+    <title>Business Productivity Tools | Arturo Moreno</title>
+    <meta name="description" content="Business Productivity Tools by Arturo Moreno: simple tools including a timer to stay focused at work.">
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="apply07.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="images/favicon-32.jpg">
+
+</head>
+
+<body>
+
+    <div id="container">
+
+        <!-- Navigation area: sticky glass bar with theme toggle -->
+        <nav>
+            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">My Projects</a></li>
+                <li><a href="goals.html">My Goals</a></li>
+                <li><a href="school.html">School &amp; Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode">&#127769; Dark</button>
+        </nav>
+
+        <!-- Main content area -->
+        <main>
+
+            <a class="back-link" href="projects.html">&larr; All Projects</a>
+
+            <!-- Project detail hero -->
+            <div class="detail-hero">
+                <div class="detail-image">
+                    <img src="images/productivity.png" alt="Business productivity and technology ideas">
+                </div>
+                <div class="detail-intro">
+                    <span class="status-tag">Ideas &middot; Demo</span>
+                    <h1>Business Productivity Tools</h1>
+                    <p class="card-tag">Web Development</p>
+                    <p>
+                        I am interested in developing tools that
+                        make business management easier, improve
+                        organization, and save time. Below is one
+                        idea I want to build: a focus timer for
+                        work sessions at the store.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Demo: Focus Timer</h2>
+            <p class="section-subtitle">Work for 25 minutes, then take a short break.</p>
+
+            <!-- Demo focus timer -->
+            <div class="demo-panel timer-panel">
+                <p class="timer-display" id="timer-display">25:00</p>
+                <p class="timer-status" id="timer-status">Ready. Press Start to begin a work session.</p>
+                <div class="timer-buttons">
+                    <button type="button" class="btn-primary" id="timer-start">Start</button>
+                    <button type="button" class="btn-secondary" id="timer-reset">Reset</button>
+                </div>
+            </div>
+
+            <h2 class="section-title">More tool ideas</h2>
+
+            <div class="feature-grid">
+
+                <section class="feature-card">
+                    <h3>Price Calculator</h3>
+                    <p>
+                        Type a price and get the sale price at once.
+                        It does the math for me, so I can price
+                        products fast.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Order Tracker</h3>
+                    <p>
+                        A simple list of customer orders with their
+                        status: to order, ordered, shipped, and
+                        delivered. No more guessing which order is
+                        waiting for what.
+                    </p>
+                </section>
+
+                <section class="feature-card">
+                    <h3>Quick Notes</h3>
+                    <p>
+                        Short notes for the store: a customer request,
+                        a product to restock, or a price to check.
+                        Saved in the browser, always at hand.
+                    </p>
+                </section>
+
+            </div>
+
+        </main>
+
+        <!-- Footer area -->
+        <footer>
+            <p>Designed by: Arturo Moreno</p>
+            <p>Dallas College | Web Design Portfolio</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Dark mode toggle: switch the website between light and dark mode.
+        // The choice is saved in localStorage, so it stays the next time you visit.
+        var themeButton = document.getElementById("theme-toggle");
+
+        // Use the saved theme, or the system preference if there is no saved theme.
+        var savedTheme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeButton.textContent = "\u2600\uFE0F Light";
+        }
+
+        themeButton.addEventListener("click", function () {
+            if (document.documentElement.getAttribute("data-theme") === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                themeButton.textContent = "\uD83C\uDF19 Dark";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                themeButton.textContent = "\u2600\uFE0F Light";
+            }
+        });
+        // Hamburger menu: show or hide the navigation links on mobile.
+        var menuButton = document.getElementById("menu-toggle");
+        var navBar = document.querySelector("nav");
+
+        menuButton.addEventListener("click", function () {
+            var open = navBar.classList.toggle("menu-open");
+            menuButton.setAttribute("aria-expanded", open);
+            menuButton.textContent = open ? "\u2715" : "\u2630";
+            menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+
+        // Close the menu when a link is tapped.
+        document.getElementById("nav-links").addEventListener("click", function (event) {
+            if (event.target.tagName === "A") {
+                navBar.classList.remove("menu-open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.textContent = "\u2630";
+                menuButton.setAttribute("aria-label", "Open menu");
+            }
+        });
+    </script>
+
+    <script>
+        // Focus timer demo: 25 minutes of work, with Start and Reset.
+        var totalSeconds = 25 * 60;
+        var secondsLeft = totalSeconds;
+        var timerRunning = false;
+        var timerId = null;
+
+        var timerDisplay = document.getElementById("timer-display");
+        var timerStatus = document.getElementById("timer-status");
+        var startButton = document.getElementById("timer-start");
+        var resetButton = document.getElementById("timer-reset");
+
+        // Show the time as MM:SS.
+        function showTime() {
+            var minutes = Math.floor(secondsLeft / 60);
+            var seconds = secondsLeft % 60;
+            timerDisplay.textContent =
+                (minutes < 10 ? "0" + minutes : minutes) + ":" +
+                (seconds < 10 ? "0" + seconds : seconds);
+        }
+
+        startButton.addEventListener("click", function () {
+            if (timerRunning) {
+                // Pause the timer.
+                clearInterval(timerId);
+                timerRunning = false;
+                startButton.textContent = "Resume";
+                timerStatus.textContent = "Paused. Press Resume to continue.";
+            } else {
+                // Start (or resume) the timer.
+                timerRunning = true;
+                startButton.textContent = "Pause";
+                timerStatus.textContent = "Working... stay focused.";
+                timerId = setInterval(function () {
+                    secondsLeft--;
+                    showTime();
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerId);
+                        timerRunning = false;
+                        startButton.textContent = "Start";
+                        timerStatus.textContent = "Time is up! Take a short break.";
+                    }
+                }, 1000);
+            }
+        });
+
+        resetButton.addEventListener("click", function () {
+            clearInterval(timerId);
+            timerRunning = false;
+            secondsLeft = totalSeconds;
+            startButton.textContent = "Start";
+            timerStatus.textContent = "Ready. Press Start to begin a work session.";
+            showTime();
+        });
+
+        showTime();
+    </script>
+
+</body>
+</html>
